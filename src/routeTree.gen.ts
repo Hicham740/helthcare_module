@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as RecordRouteImport } from './routes/record'
+import { Route as HousingRouteImport } from './routes/housing'
 import { Route as CampaignsRouteImport } from './routes/campaigns'
 import { Route as AppointmentsRouteImport } from './routes/appointments'
+import { Route as ActivitiesRouteImport } from './routes/activities'
 import { Route as IndexRouteImport } from './routes/index'
 
 const SupportRoute = SupportRouteImport.update({
@@ -25,6 +27,11 @@ const RecordRoute = RecordRouteImport.update({
   path: '/record',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HousingRoute = HousingRouteImport.update({
+  id: '/housing',
+  path: '/housing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CampaignsRoute = CampaignsRouteImport.update({
   id: '/campaigns',
   path: '/campaigns',
@@ -35,6 +42,11 @@ const AppointmentsRoute = AppointmentsRouteImport.update({
   path: '/appointments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActivitiesRoute = ActivitiesRouteImport.update({
+  id: '/activities',
+  path: '/activities',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -43,38 +55,68 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/activities': typeof ActivitiesRoute
   '/appointments': typeof AppointmentsRoute
   '/campaigns': typeof CampaignsRoute
+  '/housing': typeof HousingRoute
   '/record': typeof RecordRoute
   '/support': typeof SupportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/activities': typeof ActivitiesRoute
   '/appointments': typeof AppointmentsRoute
   '/campaigns': typeof CampaignsRoute
+  '/housing': typeof HousingRoute
   '/record': typeof RecordRoute
   '/support': typeof SupportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/activities': typeof ActivitiesRoute
   '/appointments': typeof AppointmentsRoute
   '/campaigns': typeof CampaignsRoute
+  '/housing': typeof HousingRoute
   '/record': typeof RecordRoute
   '/support': typeof SupportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/appointments' | '/campaigns' | '/record' | '/support'
+  fullPaths:
+    | '/'
+    | '/activities'
+    | '/appointments'
+    | '/campaigns'
+    | '/housing'
+    | '/record'
+    | '/support'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/appointments' | '/campaigns' | '/record' | '/support'
-  id: '__root__' | '/' | '/appointments' | '/campaigns' | '/record' | '/support'
+  to:
+    | '/'
+    | '/activities'
+    | '/appointments'
+    | '/campaigns'
+    | '/housing'
+    | '/record'
+    | '/support'
+  id:
+    | '__root__'
+    | '/'
+    | '/activities'
+    | '/appointments'
+    | '/campaigns'
+    | '/housing'
+    | '/record'
+    | '/support'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActivitiesRoute: typeof ActivitiesRoute
   AppointmentsRoute: typeof AppointmentsRoute
   CampaignsRoute: typeof CampaignsRoute
+  HousingRoute: typeof HousingRoute
   RecordRoute: typeof RecordRoute
   SupportRoute: typeof SupportRoute
 }
@@ -95,6 +137,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/housing': {
+      id: '/housing'
+      path: '/housing'
+      fullPath: '/housing'
+      preLoaderRoute: typeof HousingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/campaigns': {
       id: '/campaigns'
       path: '/campaigns'
@@ -109,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppointmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/activities': {
+      id: '/activities'
+      path: '/activities'
+      fullPath: '/activities'
+      preLoaderRoute: typeof ActivitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -121,8 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActivitiesRoute: ActivitiesRoute,
   AppointmentsRoute: AppointmentsRoute,
   CampaignsRoute: CampaignsRoute,
+  HousingRoute: HousingRoute,
   RecordRoute: RecordRoute,
   SupportRoute: SupportRoute,
 }
